@@ -1,0 +1,138 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Kamu Sayang Aku Ga...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Safari iPhone support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="icon" href="https://feeldreams.github.io/main-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://unpkg.com/typeit@8.7.0/dist/index.umd.js"></script>
+
+  <link rel="stylesheet" href="https://htmlku.com/pokoknya/style.css">
+</head>
+
+<body>
+
+<!-- AUDIO FIX SAFARI -->
+<audio id="linkmp3" playsinline>
+  <source src="https://feeldreams.github.io/audio/foreveryoung.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+  <div class="loading-message">aloo aul!<br>Tunggu dulu ya..</div>
+  <div id="loveIn" class="blocklove">
+    <a href="#" class="lovein"></a>
+    <p id="ket">Sentuh LOVEnya!</p>
+  </div>
+</div>
+
+<div id="bodyblur">
+  <img src="https://feeldreams.github.io/wp2.jpeg" id="wallpaper"/>
+  <div id="thisblur"></div>
+</div>
+
+<div class="swiper mySwiper">
+  <div class="swiper-wrapper">
+
+    <!-- SLIDE 1 -->
+    <div class="swiper-slide">
+      <div class="stiker">
+        <img src="https://feeldreams.github.io/pusn.gif" />
+      </div>
+      <h1 class="quicksand">Alooo aulll 🫢<br><br>>>>></h1>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="swiper-slide">
+      <div class="stiker">
+        <img src="https://feeldreams.github.io/hearthappy.gif" />
+      </div>
+      <h1 class="quicksand">Ko Sayaangg Aku? 🫣</h1>
+
+      <div id="Tombol">
+        <a id="By">Sayang 💕</a>
+        <a id="Bn">Ngga 😝</a>
+      </div>
+
+      <div id="teksTolakGroup" class="sembunyi">
+        <p>Yah kok gitu 😡</p>
+        <p>Yakin ga sayang? 🥹</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="swiper-slide">
+      <div class="stiker">
+        <img src="https://feeldreams.github.io/cilukba.gif" />
+      </div>
+
+      <h1 class="quicksand">
+        Pokoknya kamu harus sayang aku 😝<br><br>
+        Soalnya... 🫣💐
+      </h1>
+
+      <h1>Aku sayang banget sama kamu 🥹💞🫶</h1>
+    </div>
+
+  </div>
+
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-pagination"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+/* INIT SWIPER */
+const swiper = new Swiper(".mySwiper", {
+  loop: false,
+  pagination: {
+    el: ".swiper-pagination",
+  },
+});
+
+/* SAFARI FIX EVENT */
+document.addEventListener("DOMContentLoaded", function () {
+
+  const btnYes = document.getElementById("By");
+  const btnNo = document.getElementById("Bn");
+  const audio = document.getElementById("linkmp3");
+
+  // tombol sayang
+  if(btnYes){
+    btnYes.addEventListener("click", function(){
+      swiper.slideNext();
+    });
+  }
+
+  // tombol tidak
+  if(btnNo){
+    btnNo.addEventListener("click", function(){
+      document.getElementById("teksTolakGroup").style.display = "block";
+    });
+  }
+
+  // play audio setelah klik (WAJIB Safari)
+  document.getElementById("loveIn").addEventListener("click", function(){
+    if(audio){
+      audio.play().catch(()=>{});
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>
+```
